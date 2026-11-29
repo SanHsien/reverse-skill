@@ -136,3 +136,7 @@ pwsh -NoProfile -File tools\dev_check.ps1
 - 本專案 fork 自 [`zhaoxuya520/reverse-skill`](https://github.com/zhaoxuya520/reverse-skill)，採用 **[MIT License](LICENSE)** 授權。
 - 原始專案作者為 zhaoxuya520 與社群貢獻者。
 - 更多 fork 差異與維護背景請參閱 [`FORK.md`](FORK.md) 與 [`NOTICE.md`](NOTICE.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
