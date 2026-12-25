@@ -50,7 +50,7 @@ DEFERRALS_PATH = REPO_ROOT / ".github" / "dependency-deferrals.json"
 WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
 UPSTREAM_WORKFLOWS = frozenset(
-    {"auto-merge-journal.yml", "ci.yml", "macos-bash-compat.yml"}
+    {"auto-merge-journal.yml", "ci.yml"}
 )
 
 

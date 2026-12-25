@@ -206,3 +206,7 @@ commit 軸無新增（仍是 `cab634b`）。三個 PR 取目前 head 讀完 diff
 - **`skills/binary-diff/SKILL.md` 的批量處理建議**：「中等函数用 deepseek」「超大函数切 gpt-4o 或 claude」改成依函式大小選上下文夠大的模型。原文要表達的只是函式越大需要的上下文越大，寫死模型名會隨換代悄悄過期。
 - 刻意不改：`malware-analysis/SKILL.md` 的「Issue #65」「补丁 N」出處標記（規則本身是有事故出處的硬門）；`skills/SKILL.md:18`「路由無法命中必須先聯網」（目的可能是防止硬塞到不合適模組）。
 - 兩個檔都是上游檔，已登記在 `FORK.md`「與上游的差異」。上游同步時這兩處要手動保留。
+
+## 2026-12-25：移除 `macos-bash-compat.yml`
+
+本 repo 只維護 Windows（維護者 2026-12-22 的決定），這支只跑 macOS 的檢查沒有對象，且當天因 GitHub 等不到 macOS 機器而失敗。同步上游時保持刪除。
