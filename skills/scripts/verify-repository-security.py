@@ -39,7 +39,7 @@ PATTERNS = {
     "encoded-loader": re.compile(r"FromBase64" r"String|Download" r"String", re.I),
     "pipe-to-shell": re.compile(r"(?:curl|wget)[^\n]*\|\s*(?:sudo\s+)?(?:ba|z|fi)?sh\b", re.I),
     "root-recursive-delete": re.compile(
-        r"\brm\s+(?:-[a-zA-Z]*[rfR][a-zA-Z]*\s+)+/"
+        r"\brm\s+(?:-(?=[a-zA-Z]*[rfR])[a-zA-Z]+\s+)+/"
         r"(?:[ \t]*(?:$|[;&|#])|\*|[ \t]+-|[ \t]*\\$)",
         re.M,
     ),

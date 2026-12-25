@@ -5,6 +5,7 @@ script, does not report this file. Adapted from upstream PR #317.
 """
 import importlib.util
 from pathlib import Path
+import time
 import unittest
 
 
@@ -56,6 +57,12 @@ class PatternContractTests(unittest.TestCase):
             for sample in samples:
                 with self.subTest(label=label, sample=sample):
                     self.assertNotRegex(sample, guard.PATTERNS[label])
+
+    def test_repeated_flags_do_not_backtrack_exponentially(self):
+        sample = RM + "-RR\t" * 40
+        started = time.perf_counter()
+        self.assertNotRegex(sample, guard.PATTERNS["root-recursive-delete"])
+        self.assertLess(time.perf_counter() - started, 1.0)
 
     def test_script_and_binary_types_are_in_scope(self):
         self.assertLessEqual(
