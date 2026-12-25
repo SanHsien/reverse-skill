@@ -214,3 +214,7 @@ commit 軸無新增（仍是 `cab634b`）。三個 PR 取目前 head 讀完 diff
 ## 2026-12-26：`root-recursive-delete` 規則改寫，避免比對卡死
 
 CodeQL `py/redos`（#2）：旗標字串裡重複的 `R` 會讓原寫法的比對時間隨長度倍增（22 組旗標約 1.2 秒，每多一組約加倍）。改用先行斷言 `-(?=[a-zA-Z]*[rfR])[a-zA-Z]+`，比對範圍不變：41,370 個組合字串新舊結果全部相同，並加上一條時間上限測試。上游檔，同步時保留。
+
+## 2026-12-26：測試只在 Windows 跑
+
+本 repo 只維護 Windows（維護者 2026-12-22 的決定）。`ci.yml` 的 routing tests 與 fork maintenance 拿掉 Ubuntu，推送與 PR 都只跑 Windows。shell 語法、洩漏掃描、版本一致等檢查與平台無關，仍在 Linux runner 跑。同步上游時不要帶回來。

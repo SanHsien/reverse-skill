@@ -1,5 +1,5 @@
 # reverse-skill CI：路由回归 + 结构一致性 + 供应链 pin gate + 冒烟
-# 矩阵：windows-latest（原生 powershell 5.1） + ubuntu-latest（pwsh + powershell shim）
+# 本 fork 只在 windows-latest 跑測試（見 docs/DECISIONS.md 2026-12-26）
 # 触发：所有分支（含 fork 的改进分支），PR 也触发
 name: CI
 
@@ -33,17 +33,12 @@ jobs:
       fail-fast: false
       # Pushes test the native Windows run only; pull requests also run Linux (pwsh shim).
       matrix:
-        os: ${{ fromJSON(github.event_name == 'push' && '["windows-latest"]' || '["windows-latest", "ubuntu-latest"]') }}
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # 脚本内部以 `powershell` 调用子进程；Linux runner 只有 pwsh，做个 shim
-      - name: powershell shim (linux)
-        if: runner.os == 'Linux'
-        shell: bash
-        run: sudo ln -sf "$(command -v pwsh)" /usr/local/bin/powershell
-
       - name: Routing regression (benchmark)
         shell: pwsh
         run: ./skills/scripts/test-routing.ps1
@@ -423,10 +418,8 @@ jobs:
     name: fork maintenance (${{ matrix.os }})
     strategy:
       fail-fast: false
-      # Pure-Python suite: pushes run it on Linux only (the Windows gate is tools/dev_check.ps1
-      # before every push); pull requests run both.
       matrix:
-        os: ${{ fromJSON(github.event_name == 'push' && '["ubuntu-latest"]' || '["windows-latest", "ubuntu-latest"]') }}
+        os: [windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       PYTHONUTF8: "1"
