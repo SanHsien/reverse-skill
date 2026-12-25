@@ -220,6 +220,23 @@ class ReviewIntegrityTests(unittest.TestCase):
             path.write_text(path.read_text() + '| WI-001 | Other | cre | sample | binary | pending | E-001 | |\n')
             self.assertIn('workitem.duplicate', self.codes(root))
 
+    def test_malformed_workitem_row_is_reported_not_skipped(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_case(root)
+            path = root / 'workitems.md'
+            # a truncated 7-column row must not vanish silently
+            path.write_text(path.read_text() + '| WI-099 | truncated | cre | x | bin | done | E-001 |\n')
+            self.assertIn('workitem.malformed', self.codes(root))
+
+    def test_workitem_header_and_separator_rows_are_not_malformed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_case(root)
+            codes = self.codes(root)
+            self.assertNotIn('workitem.malformed', codes)
+            self.assertNotIn('workitem.status', codes)
+
     def test_duplicate_report_ids_across_files_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -273,6 +290,41 @@ class ReviewIntegrityTests(unittest.TestCase):
             self.write_case(root)
             with patch.object(REVIEW_CASE, 'sha256_file', side_effect=PermissionError('fixture access denied')):
                 self.assertIn('artifact.unreadable', self.codes(root, verify_hashes=True))
+
+
+class FieldValueBlockScalarTests(unittest.TestCase):
+    def test_excerpt_block_cannot_hijack_later_fields(self):
+        text = (
+            "### E-001\n\n"
+            "- raw_excerpt: |\n"
+            "    tool output:\n"
+            "    - status: banana\n"
+            "    - linked_workitem: WI-999\n"
+            "- status: candidate\n"
+            "- linked_workitem: WI-001\n"
+        )
+        self.assertEqual(REVIEW_CASE.field_value(text, "status"), "candidate")
+        self.assertEqual(REVIEW_CASE.field_value(text, "linked_workitem"), "WI-001")
+
+    def test_field_hiding_valid_value_inside_earlier_block_is_detected(self):
+        text = (
+            "- raw_excerpt: |\n"
+            "    excerpt:\n"
+            "    - status: observed\n"
+            "- status: typo_invalid\n"
+        )
+        self.assertEqual(REVIEW_CASE.field_value(text, "status"), "typo_invalid")
+
+    def test_target_block_collects_field_like_lines_without_truncation(self):
+        text = (
+            "- repro_command: |\n"
+            "    file ./pwn1\n"
+            "    - status: banana inside block\n"
+            "- status: candidate\n"
+        )
+        block = REVIEW_CASE.field_value(text, "repro_command")
+        self.assertIn("banana inside block", block)
+        self.assertEqual(REVIEW_CASE.field_value(text, "status"), "candidate")
 
 
 CONSOLIDATE = Path(__file__).resolve().parents[2] / 'scripts' / 'consolidate_evidence.py'

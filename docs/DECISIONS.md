@@ -1,5 +1,33 @@
 # 維護決策
 
+## 2026-12-25：上游審查（PR #242–#317、issue #246–#304）與到期修正
+
+commit 軸無新增（仍是 `b972ad0`）。這批 PR 多為同一批缺陷回報的小修，各自對應可重現的 issue，上游尚未合併任何一筆。
+
+**政策調整**：「未經上游合併的第三方投稿不收」針對會被 skill 載入當操作指引的內容。程式缺陷的小修改為可以採用，條件是：讀完整份 diff、改動小、不放寬授權門禁、本 repo 檢查全綠。
+
+**採用**：
+- 授權門禁只收緊：#253（hint 換行可偽造 `## auth` 區段、繞過 `case-guard`；資產值含換行直接拒絕）、#249（`master-route.sh` 同題）、#270（`network_profile.mode` 比對完整值）、#269（離線但沒有資產時不再勾選 in_scope）、#272（簡中路由刪掉「先解除安全審查」「不再輸出安全警告」，註明先例不構成授權）。
+- 掃描漏報：#277（中文緊鄰時 `\b` 失效，十個外洩樣式抓不到）、#296（含 #295，JVM／Groovy 執行指令）、#308（遞迴刪除的變體寫法、管線接 sudo shell、`.psm1` 不在掃描範圍）。
+- 解析與工具：#219、#221（11-22 記錄的已知缺陷，30 天內上游未合併，依當時約定補上）、#255、#275、#305、#306、#307、#309、#310、#311、#312、#313。
+- 文件與基準：#259、#268、#271、#279、#288；#242、#243、#244（純測試，benchmark 221 → 242）。
+
+**改寫後採用**：#317 的測試檔含完整的危險指令樣本，會被它自己測的掃描器擋下。不替它開例外，改寫成拆開字串的精簡版。
+
+**略過**：
+- #245（field-journal：修補市售軟體的授權檢查並做成分發包）：與 2026-11-22 撤回的投稿同類，沒有合法授權依據。不重新考慮。
+- #293：與 #313 同題但改動 485 行，取 #313。
+- #250：Kali 安裝腳本。#315：只影響非 Windows 的 PowerShell。都不在 Windows 範圍。
+- #257、#276、#314：`auto-merge-journal.yml` 供上游自動合併外部投稿，本 fork 不收外部 PR。
+- #251、#274：主要改 README／CHANGELOG，本 fork 這兩類是自有文件。
+- #239：大幅改寫 `pe_exports.py` 與字串擷取；所需修正已由 #219、#309 涵蓋。
+
+**延後**：#289（Claude Code adapter，467 行）、#292（土耳其文文件）等上游合併。
+
+**issue**：#265、#266、#280、#281、#282、#284、#285、#287 尚無修正 PR，延後到上游提出修正。#291（Defender 對 payload 參考檔的偵測）併入 `ROADMAP.md` 既有的 Defender 排除待決事項。其餘由上列 PR 處理。
+
+**水位**：`reviewed_pr_through` 240 → 317、`reviewed_issue_through` 241 → 304、`reviewed_date` 2026-12-25；`pr#219`、`pr#221`、`pr#239` 已裁決，移出 `monitored`。
+
 ## 2026-11-23：GitHub 因 Actions 用量過大停用本 fork 的 Actions，削減用量
 
 **量測**（`gh run list -L 100`，2026-10-04..11-22）：CI 30 次 push（push 觸發所有分支）、CodeQL 25 次 push（2 個語言 job）、Upstream check 15 次 push、Dependency freshness 5 次 push；排程本來就是每週（CodeQL、Upstream check）或每月（Dependency freshness），不是主要來源。用量來自每次 push 的 CI：routing tests 與 fork maintenance 各 Windows + Linux 兩格（Windows 計費 x2），共 4 個 job 加 5 個 Linux job。

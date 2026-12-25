@@ -21,11 +21,13 @@ ALLOWED_BINARY_HASHES = {
         "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046",
 }
 EXECUTABLE_SUFFIXES = {
-    ".ps1", ".sh", ".py", ".js", ".mjs", ".cjs", ".java", ".bat", ".cmd"
+    ".ps1", ".psm1", ".psd1", ".sh", ".py", ".js", ".mjs", ".cjs",
+    ".java", ".bat", ".cmd", ".gradle"
 }
 BINARY_SUFFIXES = {
     ".exe", ".dll", ".so", ".dylib", ".sys", ".jar", ".zip", ".7z",
-    ".rar", ".bin", ".apk", ".ipa", ".wasm", ".class", ".pyc"
+    ".rar", ".bin", ".apk", ".ipa", ".wasm", ".class", ".pyc",
+    ".dex", ".deb", ".aab", ".node", ".pyd"
 }
 SCAN_EXCLUDES = {"skills/scripts/verify-repository-security.py"}
 EXPECTED_PATTERN_HITS = {
@@ -35,11 +37,23 @@ EXPECTED_PATTERN_HITS = {
 PATTERNS = {
     "dynamic-powershell-eval": re.compile(r"Invoke" r"-Expression|\bIEX\b", re.I),
     "encoded-loader": re.compile(r"FromBase64" r"String|Download" r"String", re.I),
-    "pipe-to-shell": re.compile(r"(?:curl|wget)[^\n]*\|\s*(?:ba)?sh\b", re.I),
-    "root-recursive-delete": re.compile(r"\brm\s+-rf\s+/\s*(?:$|[;&|])", re.M),
+    "pipe-to-shell": re.compile(r"(?:curl|wget)[^\n]*\|\s*(?:sudo\s+)?(?:ba|z|fi)?sh\b", re.I),
+    "root-recursive-delete": re.compile(
+        r"\brm\s+(?:-[a-zA-Z]*[rfR][a-zA-Z]*\s+)+/"
+        r"(?:[ \t]*(?:$|[;&|#])|\*|[ \t]+-|[ \t]*\\$)",
+        re.M,
+    ),
     "database-drop": re.compile(r"\bDROP\s+(?:DATABASE|TABLE)\b", re.I),
     "tcp-client-health-probe": re.compile(r"System\.Net\.Sockets\.TCPClient", re.I),
     "dev-tcp-port-probe": re.compile(r"/dev/tcp/"),
+    # JVM/Groovy command-execution sinks (reachable in .gradle build scripts
+    # and .java sources). The Groovy form requires a string/list-literal
+    # receiver so Python/JDBC cursor.execute(...) and a $commandLine variable
+    # do not match.
+    "groovy-command-execute": re.compile(r"""["'\]]\s*\.execute\s*\("""),
+    "jvm-runtime-exec": re.compile(r"Runtime\s*\.\s*getRuntime\s*\(\s*\)\s*\.\s*exec"),
+    "jvm-process-builder": re.compile(r"\bnew\s+ProcessBuilder\b"),
+    "gradle-exec-task": re.compile(r"(?m)(?:^|\s)exec\s*\{"),
 }
 ACTION_USE = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.M)
 FULL_SHA = re.compile(r"^[0-9a-f]{40}$")

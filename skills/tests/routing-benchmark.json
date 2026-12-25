@@ -842,6 +842,36 @@
       "quick": false
     },
     {
+      "hint": "dump flash over SWD",
+      "expect": "R34",
+      "quick": false
+    },
+    {
+      "hint": "solder to the debug pad",
+      "expect": "R34",
+      "quick": false
+    },
+    {
+      "hint": "read the chip with flashrom",
+      "expect": "R34",
+      "quick": false
+    },
+    {
+      "hint": "连接 串口shell 调试",
+      "expect": "R34",
+      "quick": false
+    },
+    {
+      "hint": "芯片提取 焊下存储颗粒",
+      "expect": "R34",
+      "quick": false
+    },
+    {
+      "hint": "usb逆向 分析协议",
+      "expect": "R34",
+      "quick": false
+    },
+    {
       "hint": "so 文件 native 分析",
       "expect": "R6",
       "quick": false
@@ -942,6 +972,51 @@
       "quick": false
     },
     {
+      "hint": "run plaso on this image",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "open the case in timeline explorer",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "analyze with autopsy",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "carve with the sleuth kit",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "process the encase e01 image",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "做内存转储 分析进程",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "做内存dump 找注入",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "应急响应取证 排查主机",
+      "expect": "R25",
+      "quick": false
+    },
+    {
+      "hint": "incident response forensics triage",
+      "expect": "R25",
+      "quick": false
+    },
+    {
       "hint": "安全评估 报告",
       "expect": "R11",
       "quick": false
@@ -1008,6 +1083,36 @@
     },
     {
       "hint": "wireshark 分析 example.net 的 pcap 流量",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "reverse a grpc service",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "parse this pcap protocol",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "write a wireshark dissector",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "逆向 自定义协议 的字段",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "做流量逆向 还原指令",
+      "expect": "R21",
+      "quick": false
+    },
+    {
+      "hint": "对网络流量分析 还原协议格式",
       "expect": "R21",
       "quick": false
     },

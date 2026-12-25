@@ -18,7 +18,6 @@
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 審上游新 commit／PR／issue 並推進水位 | `Upstream check` workflow 轉 failure，或上游 `main` 出現 `b972ad0` 之後的 commit，或 `monitored` 釘住的 PR head／狀態變動 | 結論記入 `docs/DECISIONS.md`；`tools/upstream_baseline.json` 三個水位推進；`python tools/check_upstream_updates.py --strict` exit 0；`tools\dev_check.ps1` 綠 | Claude Sonnet | `tools/upstream_baseline.json`；`docs/DECISIONS.md:55-71` |
-| 修 `pe_exports.py` PE32 ImageBase 偏移與 `apply-asm-patch.py` 遇 MCP 錯誤仍續套用 | 上游 PR #219／#239／#221 合併（經 commit 軸採用），或 2026-12-22 仍未合併 | 先補失敗測試（PE32 樣本 image_base、MCP error 後停止）再修；`tools\dev_check.ps1` 綠 | Claude Sonnet | `docs/DECISIONS.md` 2026-11-22「延後」段 |
 | 修 `master-route.ps1` 只帶 `mustAll` 不帶 `must` 的規則永遠不命中 | 有人要在 `skills/config/routing.json` 新增只用 `mustAll` 的路由規則 | 新增含該規則的測試（修前不命中，修後命中）；routing 回歸全綠 | Codex | 深掃報告「觀察但目前無害」（`skills/scripts/master-route.ps1:39-51`） |
 
 ## 刻意不做
