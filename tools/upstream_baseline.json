@@ -2,9 +2,9 @@
   "repo": "https://github.com/zhaoxuya520/reverse-skill.git",
   "branch": "main",
   "reviewed_through": "b972ad0e90f26d8f044828f004da22a4a585da12",
-  "reviewed_date": "2026-12-25",
+  "reviewed_date": "2026-12-26",
   "notes": "Initial fork baseline at upstream commit cab634b (v1.0.1+). Reviewed commit history through cab634b, open/closed PRs through #170, and open/closed issues through #166. Initialized Windows-first development environment, fleet maintenance gate, and Traditional Chinese entrypoint. 2026-10-25: triaged PRs through #183 and issues through #180 (see docs/DECISIONS.md). 2026-11-02: triaged PRs #184-#186 and issue #187 (see docs/DECISIONS.md). 2026-11-10: triaged PR #188, no new issues (see docs/DECISIONS.md). 2026-11-22: reviewed commits cab634b..b972ad0 (100), PRs #189-#240 and issues #207-#241; open PRs deferred are pinned in monitored (see docs/DECISIONS.md). 2026-12-25: triaged PRs #242-#317 and issues #246-#304; adopted small defect fixes, landed due fixes #219/#221 (see docs/DECISIONS.md).",
-  "reviewed_pr_through": 317,
+  "reviewed_pr_through": 318,
   "reviewed_issue_through": 304,
   "monitored": [
     {
