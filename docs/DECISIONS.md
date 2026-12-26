@@ -217,4 +217,4 @@ CodeQL `py/redos`（#2）：旗標字串裡重複的 `R` 會讓原寫法的比�
 
 ## 2026-12-26：測試只在 Windows 跑
 
-本 repo 只維護 Windows（維護者 2026-12-22 的決定）。`ci.yml` 的 routing tests 與 fork maintenance 拿掉 Ubuntu，推送與 PR 都只跑 Windows。shell 語法、洩漏掃描、版本一致等檢查與平台無關，仍在 Linux runner 跑。同步上游時不要帶回來。
+本 repo 只維護 Windows（維護者 2026-12-22 的決定）。`ci.yml` 的 routing tests 與 fork maintenance 拿掉 Ubuntu，推送與 PR 都只跑 Windows。shell 語法、洩漏掃描、版本一致等檢查與平台無關，仍在 Linux runner 跑。同日把 case contract 測試也移到 Windows，並在 `.gitattributes` 固定 `examples/**/*.txt` 為 LF：原本 Windows 檢出會變成 CRLF，證據檔的 SHA-256 對不上。同步上游時不要帶回來。

@@ -6,7 +6,7 @@ name: CI
 on:
   # Fork patch (docs/DECISIONS.md 2026-11-23, Actions usage): pushes run on main only (other
   # branches are covered by pull_request) and skip changes that only touch fork notes and
-  # records. Pull requests stay unfiltered and keep the full OS matrix.
+  # records. Pull requests stay unfiltered.
   push:
     branches: [main]
     paths-ignore:
@@ -31,7 +31,6 @@ jobs:
     name: routing tests (${{ matrix.os }})
     strategy:
       fail-fast: false
-      # Pushes test the native Windows run only; pull requests also run Linux (pwsh shim).
       matrix:
         os: [windows-latest]
     runs-on: ${{ matrix.os }}
@@ -358,32 +357,35 @@ jobs:
   case-contract:
     timeout-minutes: 10
     name: case contract test (ctf-demo)
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Review examples/ctf-demo under strict contract
         shell: bash
-        run: python3 skills/case-review/scripts/review_case.py examples/ctf-demo --verify-hashes --strict
+        run: python skills/case-review/scripts/review_case.py examples/ctf-demo --verify-hashes --strict
 
       - name: review_case.py unit tests
         shell: bash
-        run: python3 skills/case-review/tests/test_review_case.py
+        run: python skills/case-review/tests/test_review_case.py
 
       - name: Go/Rust binary triage regression tests
         shell: bash
-        run: python3 -m unittest discover -s skills/go-rust-reverse/tests -p 'test_*.py'
+        run: python -m unittest discover -s skills/go-rust-reverse/tests -p 'test_*.py'
 
       - name: Markdown link validator regression tests
         shell: bash
-        run: python3 -m unittest discover -s skills/scripts/tests -p test_verify_doc_links.py
+        run: python -m unittest discover -s skills/scripts/tests -p test_verify_doc_links.py
 
       - name: Internal Markdown links resolve
         shell: bash
-        run: python3 skills/scripts/verify-doc-links.py
+        run: python skills/scripts/verify-doc-links.py
 
       - name: Repository executable/reference boundaries
         shell: bash
-        run: python3 skills/scripts/verify-repository-security.py
+        run: python skills/scripts/verify-repository-security.py
 
   gradle-wrapper-validation:
     timeout-minutes: 10

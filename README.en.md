@@ -72,7 +72,7 @@ User task
 
 | Routing rules | Regression benchmark | Core skill modules | CI platforms | Client model |
 |---:|---:|---:|---|---|
-| 44 (R0–R45) | 242 cases | 45 tracked modules | Windows + Ubuntu | Client-neutral |
+| 44 (R0–R45) | 242 cases | 45 tracked modules | Windows | Client-neutral |
 
 The routing core is driven by one structured configuration, validated by cross-platform CI, and kept separate from optional client adapters.
 
@@ -241,7 +241,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/smoke.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File skills/scripts/extract-summaries.ps1 -Check
 ```
 
-GitHub Actions CI runs all of the above on **Windows + Ubuntu** for every push/PR.
+GitHub Actions CI runs all of the above on **Windows** for every push/PR.
 
 ### Client-neutral integration
 
