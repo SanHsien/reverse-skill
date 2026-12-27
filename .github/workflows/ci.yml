@@ -20,6 +20,8 @@ on:
       - "docs/UPSTREAM.md"
       - "tools/upstream_baseline.json"
   pull_request:
+  # Allow explicit verification of notes-only revisions without changing push filters.
+  workflow_dispatch:
 
 # Fork hardening (upstream issue #209 / PR #215): read-only token, bounded runtimes.
 permissions:
