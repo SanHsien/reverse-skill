@@ -11,7 +11,6 @@
 
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 決定本機 clone 是否加入 Windows Defender 排除清單 | 深掃報告查明：`skills/pentest-tools/src-hunter/references/playbooks/rce.md` 在本機被 Defender 隔離（`Get-MpThreatDetection` 有兩次偵測），本機工作目錄因此一直顯示該檔被刪。遠端檔案完整；復原會被再次隔離；屬安全設定，agent 不自行改 | 維護者決定後在 `docs/DECISIONS.md` 記一則（排除或不排除，附理由）；若排除，本機 `git status` 不再顯示該檔被刪；若不排除，註明本機該檔缺失屬預期，且不得提交那筆刪除 | 維護者 | 接續開發報告（2026-10-25）「本機未提交變更」；`Get-MpThreatDetection` |
 
 ## 中期：等條件成立再做
 
@@ -24,6 +23,7 @@
 
 | 不做什麼 | 理由 | 什麼情況下重新考慮 |
 | --- | --- | --- |
+| 為 clone 新增 Windows Defender 排除 | 保持即時保護。若文件再次遭隔離，缺檔視為本機預期狀態，不還原、不提交該筆刪除。見 [裁決](docs/DECISIONS.md) | 有新的必要用途與維護者明確授權時重新評估 |
 | 擴充 payload／playbook 內容或新增繞過手法 | 本 fork 是維護線，不是內容生產線；資安內容只核對雜湊與路徑一致 | 維護者明確要求並限定授權測試範圍 |
 | 收未經上游合併的第三方投稿 | 內容會被 skill 載入當操作指引（`docs/DECISIONS.md:67`） | 上游合併後依中期第二列審 |
 | 把公開入口圖 `reverse-skill.png` 轉 jpg（上游 issue #177） | 不適用，本 fork 維持 png（`docs/DECISIONS.md:71`） | 圖檔體積造成載入或 clone 問題 |
