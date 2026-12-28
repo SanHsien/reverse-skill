@@ -234,3 +234,7 @@ CodeQL `py/redos`（#2）：旗標字串裡重複的 `R` 會讓原寫法的比�
 ### 僅改維護紀錄時的 Windows CI
 
 `29257f7` 僅改紀錄，既有 `paths-ignore` 使這筆提交沒有自動檢查。保留原本的推送過濾、唯讀權限和逾時限制，讓 CI 另接受手動執行。需要指定提交的驗收證據時，在該版本仍為 main 頂端時執行 `gh workflow run ci.yml --repo SanHsien/reverse-skill --ref main`，再核對 run 的 head SHA 與結論。
+
+## 2026-12-29：上游 issue #319
+
+指出 `orca.yaml` 會在建立 worktree 時略過 PowerShell 執行原則、自動執行腳本。本版當初審 #143 時就因為同一個理由沒有收這個檔案，不受影響。
